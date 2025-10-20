@@ -1,0 +1,25 @@
+# Setup (run once)
+python -m venv AIteleMed
+source AIteleMed/bin/activate          # Linux/Mac
+# or AIteleMed\Scripts\activate        # Windows
+pip install -r requirements.txt
+
+# 1) Preprocess
+python preprocess.py
+
+# 2) Train model
+python train_tabular.py
+
+# 3) Explain (SHAP plots)
+python explain_tabular.py
+
+# 4) Run dashboard (optional - interactive demo)
+streamlit run dashboard_tabular.py
+
+# Notes:
+# - If explain_tabular's force plot fails to render as PNG, open the generated HTML (if created) in a browser and screenshot for PPT.
+# - For PPT, capture:
+#   - figures/shap_summary.png
+#   - figures/shap_force_patient_<idx>.png or HTML screenshot
+#   - Streamlit dashboard screenshot
+# - If target 'mortality' has extremely imbalanced classes, consider using class_weight or oversampling in RandomForest.
